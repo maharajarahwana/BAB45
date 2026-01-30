@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>BAB55</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>BAB1</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Latihan Kosakata</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+  .card {
+    background: white;
+    padding: 30px;
+    width: 400px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+  input {
+    width: 90%;
+    padding: 8px;
+    margin-top: 15px;
+  }
+  button {
+    margin-top: 20px;
+    padding: 8px 15px;
+    cursor: pointer;
+  }
+  .result {
+    font-size: 18px;
+    font-weight: bold;
+  }
+  .wrong { color: red; }
+  .correct { color: green; }
+  ol { text-align:left; max-height:400px; overflow:auto; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h2 id="question"></h2>
+  <input type="text" id="answerInput" placeholder="Tulis jawaban di sini">
+  <br>
+  <button id="nextBtn">Selanjutnya</button>
+</div>
+
+<script>
+let questions = [
+{ soal: "농작물 재배", jawaban: "budidaya tanaman" },
+{ soal: "접목하다", jawaban: "menyambung (tanaman)" },
+{ soal: "적작", jawaban: "tanaman ladang" },
+{ soal: "향상시키다", jawaban: "memperbaiki / meningkatkan" },
+{ soal: "과수", jawaban: "pohon buah-buahan" },
+{ soal: "노동력", jawaban: "tenaga kerja" },
+{ soal: "스마트팜", jawaban: "pertanian pintar" },
+{ soal: "절감하다", jawaban: "menghemat" },
+{ soal: "모판", jawaban: "persemaian" },
+{ soal: "친환경", jawaban: "ramah lingkungan" },
+{ soal: "지주대", jawaban: "tiang penyangga" },
+{ soal: "실현하다", jawaban: "mewujudkan" },
+{ soal: "울타리망을 설치하다", jawaban: "memasang jaring pagar" },
+{ soal: "상추", jawaban: "selada" },
+{ soal: "파종상자 / 육묘상자", jawaban: "kotak penyemaian" },
+{ soal: "청경채", jawaban: "bok choy" },
+{ soal: "모내기를 하다", jawaban: "menanam bibit padi" },
+{ soal: "바질", jawaban: "kemangi" },
+{ soal: "호스로 대다", jawaban: "menyemprot dengan selang" },
+{ soal: "로즈마리", jawaban: "rosemary" },
+{ soal: "배추", jawaban: "sawi putih" },
+{ soal: "이르기까지", jawaban: "hingga" },
+{ soal: "무", jawaban: "lobak" },
+{ soal: "요소", jawaban: "unsur / elemen" },
+{ soal: "고라니", jawaban: "rusa air" },
+{ soal: "더욱", jawaban: "lebih" },
+{ soal: "잎사귀", jawaban: "daun-daunan" },
+{ soal: "주목받다", jawaban: "mendapat perhatian" },
+{ soal: "나뭇가지", jawaban: "cabang pohon" },
+{ soal: "성장 환경", jawaban: "lingkungan pertumbuhan" },
+{ soal: "케이블타이", jawaban: "pengikat kabel" },
+{ soal: "센서", jawaban: "sensor" },
+{ soal: "파이다", jawaban: "digali" },
+{ soal: "성장 조건", jawaban: "kondisi pertumbuhan" },
+{ soal: "벼를 베다", jawaban: "memotong padi" },
+{ soal: "최적화하다", jawaban: "mengoptimalkan" },
+{ soal: "(으)ㄹ까 하다", jawaban: "berniat melakukan sesuatu" },
+{ soal: "빅데이터", jawaban: "data besar" },
+{ soal: "수레", jawaban: "gerobak / troli" },
+{ soal: "분야", jawaban: "bidang" },
+{ soal: "논", jawaban: "sawah" },
+{ soal: "한국 정부", jawaban: "pemerintah Korea" },
+{ soal: "밭", jawaban: "ladang" },
+{ soal: "핵심", jawaban: "inti" },
+{ soal: "부러지다", jawaban: "patah" },
+{ soal: "인식하다", jawaban: "mengenali" },
+{ soal: "열매 / 과일", jawaban: "buah" },
+{ soal: "정책", jawaban: "kebijakan" },
+{ soal: "튼튼하다", jawaban: "kuat" },
+{ soal: "보급", jawaban: "memasok / distribusi" },
+{ soal: "과수원", jawaban: "perkebunan buah" },
+{ soal: "성장률", jawaban: "tingkat pertumbuhan" },
+{ soal: "봉지를 제거하다", jawaban: "melepas kantong" },
+{ soal: "확대", jawaban: "perluasan / pembesaran" },
+{ soal: "나르다", jawaban: "membawa" },
+{ soal: "비료", jawaban: "pupuk" },
+{ soal: "복숭아", jawaban: "buah persik" },
+{ soal: "거름을 주다", jawaban: "memberi pupuk / kompos" },
+{ soal: "참외", jawaban: "melon Korea" },
+{ soal: "낫", jawaban: "sabit" },
+{ soal: "배", jawaban: "pir" },
+{ soal: "씨앗을 뿌리다", jawaban: "menabur benih" },
+{ soal: "감", jawaban: "kesemek" },
+{ soal: "모종을 심다", jawaban: "menanam bibit" },
+{ soal: "귤", jawaban: "jeruk" },
+{ soal: "삽", jawaban: "sekop" },
+{ soal: "블루베리", jawaban: "blueberry" },
+{ soal: "호미", jawaban: "cangkul tangan" },
+{ soal: "살짝", jawaban: "sedikit" },
+{ soal: "곡괭이", jawaban: "gancu / pickaxe" },
+{ soal: "익다", jawaban: "matang" },
+{ soal: "괭이", jawaban: "cangkul besar" },
+{ soal: "붉다", jawaban: "merah" },
+{ soal: "경운기", jawaban: "traktor tangan" },
+{ soal: "변하다", jawaban: "berubah" },
+{ soal: "수확하다 / 거두다", jawaban: "memanen" },
+{ soal: "사다리", jawaban: "tangga" },
+{ soal: "초록색", jawaban: "hijau" },
+{ soal: "모으다", jawaban: "mengumpulkan" },
+{ soal: "털이 있다", jawaban: "berbulu" },
+{ soal: "농약을 뿌리다", jawaban: "menyemprot pestisida" },
+{ soal: "정보통신기술", jawaban: "teknologi informasi dan komunikasi" },
+{ soal: "싣다", jawaban: "memuat" },
+{ soal: "포도", jawaban: "anggur" },
+{ soal: "추수하다", jawaban: "memanen" }
+];
+
+// Acak soal
+questions = questions.sort(() => Math.random() - 0.5);
+
+let index = 0;
+let score = 0;
+let userAnswers = [];
+
+const questionEl = document.getElementById("question");
+const answerInput = document.getElementById("answerInput");
+const nextBtn = document.getElementById("nextBtn");
+const card = document.querySelector(".card");
+
+function showQuestion() {
+  questionEl.textContent = "Soal " + (index + 1) + ": " + questions[index].soal;
+  answerInput.value = "";
+  answerInput.focus();
+}
+
+nextBtn.addEventListener("click", () => {
+  const userAnswer = answerInput.value.trim().toLowerCase();
+  userAnswers[index] = userAnswer; // simpan jawaban sesuai index
+
+  if (userAnswer === questions[index].jawaban) {
+    score++;
+  }
+
+  index++;
+  if (index < questions.length) {
+    showQuestion();
+  } else {
+    showResult();
+  }
+});
+
+function showResult() {
+  let answerList = "";
+  questions.forEach((q, i) => {
+    if (userAnswers[i] === q.jawaban) {
+      answerList += `<li>${q.soal} = <span class="correct">${q.jawaban}</span></li>`;
+    } else {
+      answerList += `<li>${q.soal} = <span class="correct">${q.jawaban}</span><br>
+                     Jawaban kamu: <span class="wrong">${userAnswers[i] || "(kosong)"}</span></li>`;
+    }
+  });
+
+  card.innerHTML = `
+    <h2>Hasil</h2>
+    <p class="result">Nilai: ${score} / ${questions.length}</p>
+    <hr>
+    <p>Kunci Jawaban:</p>
+    <ol>${answerList}</ol>
+  `;
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
